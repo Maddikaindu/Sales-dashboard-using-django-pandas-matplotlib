@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Success</title>
+</head>
+<body>
+
+    <h2>File Uploaded Successfully</h2>
+    <p><b>File:</b> {{ file }}</p>
+    <h3>Available Columns in CSV:</h3>
+    <ul>
+        {% for col in columns %}
+            <li>{{ col }}</li>
+        {% endfor %}
+    </ul>
+    <h3>KPIs</h3>
+    <div>
+        {% for key, value in kpis.items %}
+            <div>
+                {% load custom_filters %}
+                <b>{{ key|prettify }}</b>
+                {% if value|length > 0 and value.items %}
+                    <ul>
+                        {% for k, v in value.items %}
+                            <li>{{ k }} : {{ v }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    {{ value }}
+                {% endif %}
+            </div>
+            <br>
+        {% endfor %}
+    </div>
+    <div>
+        <h2>Dashboard</h2>
+        <img src="data:image/png;base64,{{ chart }}"alt="Dashboard Chart"/>
+    </div>
+</body>
+</html>
